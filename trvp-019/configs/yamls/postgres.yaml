@@ -1,0 +1,9 @@
+postgres:
+  port: 5432
+  host: postgres
+  user: admin
+  password: admin
+  dbname: trvp-019
+  sslmode: disable
+  max_open_conns: 10
+  timer: 10

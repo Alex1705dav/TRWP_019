@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Личный кабинет провизора</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container mt-4">
+    <h1 class="text-center mb-4">Аптечный учёт — Личный кабинет провизора</h1>
+
+    <div class="d-flex justify-content-between align-items-center mb-4 p-3 bg-light rounded">
+      <div>
+        <strong>Текущая дата:</strong> <span id="currentDate">загрузка...</span>
+      </div>
+      <button id="advanceDayBtn" class="btn btn-success">Следующий день →</button>
+    </div>
+
+    <div id="ordersList" class="mb-5">
+      <h2>Заказы</h2>
+      <button id="createOrderBtn" class="btn btn-primary mb-3">+ Новый заказ</button>
+      <div id="ordersContainer"></div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="orderModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="orderModalLabel">Новый заказ</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="orderForm">
+            <input type="hidden" id="orderId">
+            <div class="mb-3">
+              <label class="form-label">ФИО заказчика</label>
+              <input type="text" class="form-control" id="customerFullName" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Дата заказа</label>
+              <input type="date" class="form-control" id="orderDate" required>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+          <button type="button" class="btn btn-primary" id="saveOrderBtn">Сохранить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="positionModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Добавить препарат в заказ</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="positionForm">
+            <input type="hidden" id="positionOrderId">
+            <div class="mb-3">
+              <label class="form-label">Препарат</label>
+              <select class="form-select" id="medicationId" required></select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Количество</label>
+              <input type="number" class="form-control" id="count" min="1" value="1" required>
+            </div>
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="prescriptionConfirmed">
+              <label class="form-check-label" for="prescriptionConfirmed">Рецепт подтверждён</label>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+          <button type="button" class="btn btn-primary" id="addPositionBtn">Добавить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="movePositionModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Переместить позицию</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="movePositionId">
+          <div class="mb-3">
+            <label class="form-label">Целевой заказ</label>
+            <select class="form-select" id="targetOrderId" required></select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+          <button type="button" class="btn btn-warning" id="movePositionBtn">Переместить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
